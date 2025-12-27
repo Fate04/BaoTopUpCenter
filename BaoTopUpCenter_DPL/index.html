@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bao Top Up Center - MLBB Diamonds</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-pink: #ff8fa3;
+        --secondary-pink: #ff4d6d;
+        --bg-color: #fff0f3;
+        --text-dark: #333;
+        --card-bg: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      /* Navigation & Logo */
+      nav {
+        background: white;
+        padding: 10px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo img {
+        height: 50px; /* Logo size */
+        border-radius: 50%;
+      }
+
+      .logo span {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--secondary-pink);
+      }
+
+      /* Hero Section */
+      header {
+        text-align: center;
+        padding: 50px 20px;
+        background: linear-gradient(135deg, #ff8fa3 0%, #ff4d6d 100%);
+        color: white;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      /* Container & Tabs */
+      .container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+      }
+
+      .tabs-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+
+      .tab-btn {
+        padding: 12px 25px;
+        border: none;
+        background: white;
+        color: var(--secondary-pink);
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+      }
+
+      .tab-btn.active,
+      .tab-btn:hover {
+        background: var(--secondary-pink);
+        color: white;
+      }
+
+      /* Price Grid */
+      .price-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        display: none; /* Hidden by default */
+      }
+
+      .price-grid.active {
+        display: grid;
+      }
+
+      .price-card {
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 5px solid var(--primary-pink);
+        transition: transform 0.2s;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .price-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .dia-amount {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dia-amount i {
+        color: #00b4d8;
+      }
+
+      .price-tag {
+        background: #fdf0f0;
+        padding: 5px 15px;
+        border-radius: 20px;
+        color: #d90429;
+        font-weight: 700;
+      }
+
+      /* Footer & Telegram */
+      footer {
+        text-align: center;
+        padding: 50px 20px;
+        margin-top: 50px;
+      }
+      .tele-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #0088cc;
+        color: white;
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        box-shadow: 0 10px 20px rgba(0, 136, 204, 0.3);
+      }
+
+      .tele-btn:hover {
+        transform: scale(1.05);
+        background: #0077b5;
+      }
+
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 1.8rem;
+        }
+        .price-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">
+        <img src="logoo.png" alt="Bao Logo" />
+        <span>Bao Top Up Center</span>
+      </div>
+    </nav>
+
+    <header>
+      <h1>Diamond Price List</h1>
+      <p>မြန်မာနိုင်ငံ၏ စိတ်ချရဆုံး Top Up ဝန်ဆောင်မှု</p>
+    </header>
+
+    <div class="container">
+      <div class="tabs-container">
+        <button class="tab-btn active" onclick="showCategory('mlbb')">
+          MLBB Diamonds
+        </button>
+        <button class="tab-btn" onclick="showCategory('magic')">
+          Magic Chess
+        </button>
+        <button class="tab-btn" onclick="showCategory('pass')">Passes</button>
+        <button class="tab-btn" onclick="showCategory('promo')">
+          2x Promo
+        </button>
+      </div>
+
+      <div id="mlbb" class="price-grid active">
+        <div class="price-card">
+          <div class="dia-amount"><i class="fas fa-gem"></i> 86 Diamonds</div>
+          <div class="price-tag">4850 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount"><i class="fas fa-gem"></i> 172 Diamonds</div>
+          <div class="price-tag">9800 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount"><i class="fas fa-gem"></i> 257 Diamonds</div>
+          <div class="price-tag">14700 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount"><i class="fas fa-gem"></i> 343 Diamonds</div>
+          <div class="price-tag">19500 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount"><i class="fas fa-gem"></i> 429 Diamonds</div>
+          <div class="price-tag">24500 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount"><i class="fas fa-gem"></i> 514 Diamonds</div>
+          <div class="price-tag">29500 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount"><i class="fas fa-gem"></i> 600 Diamonds</div>
+          <div class="price-tag">34000 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount"><i class="fas fa-gem"></i> 706 Diamonds</div>
+          <div class="price-tag">39000 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount"><i class="fas fa-gem"></i> 9288 Diamonds</div>
+          <div class="price-tag">490000 Kyats</div>
+        </div>
+      </div>
+
+      <div id="magic" class="price-grid">
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-chess-pawn"></i> 86 Diamonds
+          </div>
+          <div class="price-tag">5300 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-chess-pawn"></i> 172 Diamonds
+          </div>
+          <div class="price-tag">10600 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-chess-pawn"></i> 257 Diamonds
+          </div>
+          <div class="price-tag">16000 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-chess-pawn"></i> 706 Diamonds
+          </div>
+          <div class="price-tag">42500 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-chess-pawn"></i> 9288 Diamonds
+          </div>
+          <div class="price-tag">530000 Kyats</div>
+        </div>
+      </div>
+
+      <div id="pass" class="price-grid">
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-calendar-week"></i> Weekly Pass
+          </div>
+          <div class="price-tag">5800 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-calendar-check"></i> Twilight Pass
+          </div>
+          <div class="price-tag">33000 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-chess-king"></i> Magic Chess Pass
+          </div>
+          <div class="price-tag">8000 Kyats</div>
+        </div>
+      </div>
+
+      <div id="promo" class="price-grid">
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-bolt"></i> 50+50 Diamonds
+          </div>
+          <div class="price-tag">3300 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-bolt"></i> 150+150 Diamonds
+          </div>
+          <div class="price-tag">9100 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-bolt"></i> 250+250 Diamonds
+          </div>
+          <div class="price-tag">15000 Kyats</div>
+        </div>
+        <div class="price-card">
+          <div class="dia-amount">
+            <i class="fas fa-bolt"></i> 500+500 Diamonds
+          </div>
+          <div class="price-tag">31000 Kyats</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p style="margin-bottom: 20px">Contact us via Telegram to order</p>
+      <a href="https://t.me/PipoBao" class="tele-btn" target="_blank">
+        <i class="fab fa-telegram-plane"></i> Join Telegram Channel
+      </a>
+    </footer>
+
+    <script>
+      function showCategory(categoryId) {
+        // Remove active class from all grids and buttons
+        document
+          .querySelectorAll(".price-grid")
+          .forEach((grid) => grid.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+
+        // Add active class to selected
+        document.getElementById(categoryId).classList.add("active");
+        event.currentTarget.classList.add("active");
+      }
+    </script>
+  </body>
+</html>
